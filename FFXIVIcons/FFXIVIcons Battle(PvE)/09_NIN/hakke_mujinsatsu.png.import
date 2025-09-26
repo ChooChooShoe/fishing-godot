@@ -1,0 +1,34 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c038024u4ggs6"
+path="res://.godot/imported/hakke_mujinsatsu.png-ba333fbd2de7369f47065102fc87f80d.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://FFXIVIcons/FFXIVIcons Battle(PvE)/09_NIN/hakke_mujinsatsu.png"
+dest_files=["res://.godot/imported/hakke_mujinsatsu.png-ba333fbd2de7369f47065102fc87f80d.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

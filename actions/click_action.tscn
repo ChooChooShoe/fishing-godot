@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3 uid="uid://dt6lxvot2h56c"]
+
+[ext_resource type="Script" uid="uid://duq11ttm4txo1" path="res://actions/click_action.gd" id="1_3q21e"]
+[ext_resource type="Texture2D" path="res://.godot/imported/Shark_Eye.png-f6e140c89c4c2e22d125ea4100319adc.ctex" id="2_jkt00"]
+
+[sub_resource type="Shortcut" id="Shortcut_t74e4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ec58g"]
+font_size = 22
+outline_size = 8
+outline_color = Color(0, 0, 0, 0.992157)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sir8j"]
+font_size = 30
+font_color = Color(1, 0.411765, 1, 1)
+outline_size = 13
+outline_color = Color(0, 0, 0, 0.992157)
+
+[node name="ClickAction" type="Control" groups=["state_update"]]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 76.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3q21e")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jkt00")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "ClickAction"
+mouse_default_cursor_shape = 2
+action_mode = 0
+button_mask = 3
+shortcut = SubResource("Shortcut_t74e4")
+flat = true
+
+[node name="Hotkey" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.28882e-05
+offset_bottom = -3.05176e-05
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+label_settings = SubResource("LabelSettings_ec58g")
+
+[node name="CooldownNumber" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.28882e-05
+offset_bottom = -3.05176e-05
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_sir8j")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

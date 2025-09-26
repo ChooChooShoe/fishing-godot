@@ -1,0 +1,377 @@
+[gd_scene load_steps=19 format=3 uid="uid://b71u8pbwl1btl"]
+
+[ext_resource type="Texture2D" uid="uid://dghlu5vka6nqx" path="res://maps/firstworld/Best Magical Mermaid Stickers No BG.png" id="1_ep4ol"]
+[ext_resource type="Texture2D" uid="uid://c5txv0vg6ecyn" path="res://maps/firstworld/fishing_rod_1.png" id="2_0usi3"]
+[ext_resource type="Script" uid="uid://na4vy2khh87b" path="res://players/fishing_mermaid.gd" id="2_ksbm7"]
+[ext_resource type="Texture2D" uid="uid://b67n4nmt8q3sj" path="res://fish/assets/BangOne.png" id="2_lola2"]
+[ext_resource type="Texture2D" uid="uid://dd6o7vy7wt0wk" path="res://fish/assets/BangDouble.png" id="3_4n37q"]
+[ext_resource type="Texture2D" uid="uid://dkplny2eiv8xq" path="res://fish/assets/BangTriple.png" id="4_icc5i"]
+[ext_resource type="Texture2D" uid="uid://c0dhqcuwemdew" path="res://fish/assets/coolbobber.png" id="4_lola2"]
+[ext_resource type="Texture2D" uid="uid://cfhas4bo2ru60" path="res://items/hook.png" id="5_enpub"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w0sdk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lola2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4n37q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_icc5i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_esf62"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rod/Bobber:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(339.031, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rod/Bobber:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-171.661, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rod:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rod/Bobber:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Hook/FloatingBobber/HookSinker:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%Bobber:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(527.859, -351.906)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%Hook/FloatingBobber/HookSinker/Area2D:monitoring")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_00763"]
+resource_name = "casting_rod"
+length = 0.7
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rod/Bobber:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(291.824, -0.25, 0, 0.25, 0, 1081.47, -0.25, 0, 0.25, 0, 1269.35, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.466667, 0.7)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rod/Bobber:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-317.574, -0.25, 0, 0.25, 0, -274.658, -0.25, 0, 0.25, 0, 119.227, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.466667, 0.7)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rod:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.816814, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.7)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rod/Bobber:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Hook:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%Bobber:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(527.859, -351.906)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%Hook/FloatingBobber/HookSinker/Area2D:monitoring")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_u42hn"]
+resource_name = "hooking"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rod/Bobber:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1235.96, 0, -200, 0, 200, 1081.47, 0, -200, 0, 200, 545.025, 0, -200, 0, 200),
+"times": PackedFloat32Array(0, 0.233333, 0.566667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rod/Bobber:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(240.326, 0, -200, 0, 200, -274.658, 0, -200, 0, 200, -347.615, 0, -200, 0, 200),
+"times": PackedFloat32Array(0, 0.233333, 0.566667)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rod:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.816814, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.566667)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rod/Bobber:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Hook:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2hwty"]
+_data = {
+&"RESET": SubResource("Animation_esf62"),
+&"casting_rod": SubResource("Animation_00763"),
+&"hooking": SubResource("Animation_u42hn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anvql"]
+size = Vector2(175, 250)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mhioh"]
+radius = 200.0
+
+[sub_resource type="Animation" id="Animation_sg27u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FloatingBobber:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3vmoi"]
+resource_name = "float"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FloatingBobber:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -17), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_211ni"]
+_data = {
+&"RESET": SubResource("Animation_sg27u"),
+&"float": SubResource("Animation_3vmoi")
+}
+
+[node name="MermaidMarker2D" type="Marker2D"]
+script = ExtResource("2_ksbm7")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="Bang" type="AnimatedSprite2D" parent="CharacterBody2D"]
+position = Vector2(12, -218)
+scale = Vector2(0.14, 0.14)
+sprite_frames = SubResource("SpriteFrames_w0sdk")
+frame_progress = 0.577501
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D"]
+root_node = NodePath("../Mermaid")
+libraries = {
+&"": SubResource("AnimationLibrary_2hwty")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("RectangleShape2D_anvql")
+
+[node name="Mermaid" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ep4ol")
+flip_h = true
+
+[node name="Rod" type="Sprite2D" parent="CharacterBody2D/Mermaid"]
+position = Vector2(265.226, 99.4596)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_0usi3")
+offset = Vector2(231.743, -163.078)
+flip_h = true
+
+[node name="Bobber" type="Sprite2D" parent="CharacterBody2D/Mermaid/Rod"]
+unique_name_in_owner = true
+position = Vector2(527.859, -351.906)
+texture = ExtResource("4_lola2")
+
+[node name="Hook" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(514, 360)
+metadata/_edit_lock_ = true
+
+[node name="FloatingBobber" type="Sprite2D" parent="Hook"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_lola2")
+
+[node name="HookSinker" type="Sprite2D" parent="Hook/FloatingBobber"]
+visible = false
+position = Vector2(-9.22495e-06, 126.667)
+rotation = 2.35619
+texture = ExtResource("5_enpub")
+offset = Vector2(170, -170)
+
+[node name="Area2D" type="Area2D" parent="Hook/FloatingBobber/HookSinker"]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hook/FloatingBobber/HookSinker/Area2D"]
+position = Vector2(227.975, -227.973)
+shape = SubResource("CircleShape2D_mhioh")
+debug_color = Color(0.439216, 0.486275, 0.0941176, 0.623529)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hook"]
+libraries = {
+&"": SubResource("AnimationLibrary_211ni")
+}
+autoplay = "float"
+
+[connection signal="animation_finished" from="CharacterBody2D/AnimationPlayer" to="." method="_on_animation_finished"]
+[connection signal="area_entered" from="Hook/FloatingBobber/HookSinker/Area2D" to="." method="_on_area_2d_area_entered"]

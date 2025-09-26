@@ -1,0 +1,171 @@
+[gd_scene load_steps=23 format=3 uid="uid://cwysumnfj650g"]
+
+[ext_resource type="Texture2D" uid="uid://2e2c67hs0dhc" path="res://items/water_stock_photo.jpg" id="1_0123g"]
+[ext_resource type="Script" uid="uid://bhiipaam36w3q" path="res://maps/firstworld/action_manager.gd" id="1_menmn"]
+[ext_resource type="Texture2D" uid="uid://bnc4pug82i6c7" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Cast.png" id="3_0flq6"]
+[ext_resource type="Texture2D" uid="uid://tgfsq8vge2n1" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Patience.png" id="4_bfuq8"]
+[ext_resource type="Texture2D" uid="uid://b42s73xq7st5x" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Prize_Catch.png" id="5_bbmcg"]
+[ext_resource type="Texture2D" uid="uid://cgy4ufyli5c4t" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Hook.png" id="6_cv6wy"]
+[ext_resource type="PackedScene" uid="uid://dt6lxvot2h56c" path="res://actions/click_action.tscn" id="6_xjksv"]
+[ext_resource type="Texture2D" uid="uid://c244a1qlsone8" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Powerful_Hookset.png" id="8_30oqh"]
+[ext_resource type="Texture2D" uid="uid://bkjqracbj7yc3" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Precision_Hookset.png" id="8_v00qt"]
+[ext_resource type="Texture2D" uid="uid://cdcmm8dinf473" path="res://FFXIVIcons/Mount-Minion/02_Minion/salt_&_pepper_seal.png" id="9_scc12"]
+[ext_resource type="Texture2D" uid="uid://fiq4hcwrlai3" path="res://FFXIVIcons/Gatherer-Crafter/13_FSH/Mooch.png" id="10_efa1q"]
+[ext_resource type="PackedScene" uid="uid://b71u8pbwl1btl" path="res://players/fishing_mermaid.tscn" id="12_06nme"]
+[ext_resource type="PackedScene" uid="uid://buruxtkc5upv5" path="res://fish/basic_fish_ai.tscn" id="13_pkiow"]
+[ext_resource type="Script" uid="uid://bgoxg03ycurap" path="res://maps/firstworld/fish_spawner.gd" id="14_uwoi8"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_5wu17"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="InputEventKey" id="InputEventKey_eiu03"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="InputEventKey" id="InputEventKey_yks0w"]
+device = -1
+keycode = 51
+unicode = 51
+
+[sub_resource type="InputEventKey" id="InputEventKey_805du"]
+device = -1
+keycode = 52
+unicode = 52
+
+[sub_resource type="InputEventKey" id="InputEventKey_m28l7"]
+device = -1
+keycode = 53
+unicode = 53
+
+[sub_resource type="InputEventKey" id="InputEventKey_xiugy"]
+device = -1
+keycode = 54
+unicode = 54
+
+[sub_resource type="InputEventKey" id="InputEventKey_wwck4"]
+device = -1
+keycode = 55
+unicode = 55
+
+[sub_resource type="InputEventKey" id="InputEventKey_7ifbx"]
+device = -1
+keycode = 56
+unicode = 56
+
+[node name="FishingWorld" type="Node2D"]
+
+[node name="WaterStockPhoto" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_0123g")
+metadata/_edit_lock_ = true
+
+[node name="InGameUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="Notifications" type="VBoxContainer" parent="InGameUI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -440.0
+offset_top = 3.0
+offset_right = -2.0
+offset_bottom = 318.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="InGameUI/Notifications"]
+layout_mode = 2
+text = "+1 Item "
+
+[node name="ActionManager" type="HBoxContainer" parent="InGameUI" groups=["action_manager"]]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -125.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 2
+alignment = 1
+script = ExtResource("1_menmn")
+
+[node name="Cast" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+cooldown = 0.5
+icon_texture = ExtResource("3_0flq6")
+shortcut_key = SubResource("InputEventKey_5wu17")
+
+[node name="Hook" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+cooldown = 2.11
+icon_texture = ExtResource("6_cv6wy")
+shortcut_key = SubResource("InputEventKey_eiu03")
+
+[node name="PowerHook" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+cooldown = 3.51
+icon_texture = ExtResource("8_30oqh")
+shortcut_key = SubResource("InputEventKey_yks0w")
+
+[node name="PrecisionHook" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+icon_texture = ExtResource("8_v00qt")
+shortcut_key = SubResource("InputEventKey_805du")
+
+[node name="TogglePatience" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+icon_texture = ExtResource("4_bfuq8")
+toggle_mode = true
+shortcut_key = SubResource("InputEventKey_m28l7")
+
+[node name="ClickAction8" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+icon_texture = ExtResource("9_scc12")
+shortcut_key = SubResource("InputEventKey_xiugy")
+
+[node name="Mooch" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+icon_texture = ExtResource("10_efa1q")
+shortcut_key = SubResource("InputEventKey_wwck4")
+
+[node name="ClickAction3" parent="InGameUI/ActionManager" instance=ExtResource("6_xjksv")]
+layout_mode = 2
+cooldown = 7.76
+icon_texture = ExtResource("5_bbmcg")
+shortcut_key = SubResource("InputEventKey_7ifbx")
+
+[node name="Mermaid" parent="." instance=ExtResource("12_06nme")]
+speed = 40000
+
+[node name="Fish-with-ai-generated-free-png" parent="." instance=ExtResource("13_pkiow")]
+position = Vector2(143, 406)
+scale = Vector2(0.535, 0.535)
+
+[node name="FishSpawner" type="Node2D" parent="."]
+position = Vector2(0, 460)
+script = ExtResource("14_uwoi8")
+
+[connection signal="state_changed" from="InGameUI/ActionManager" to="Mermaid" method="_on_action_state_changed"]
+[connection signal="take_action" from="InGameUI/ActionManager/Cast" to="InGameUI/ActionManager" method="_on_cast_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/Hook" to="InGameUI/ActionManager" method="_on_hook_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/PowerHook" to="InGameUI/ActionManager" method="_on_power_hook_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/PrecisionHook" to="InGameUI/ActionManager" method="_on_precision_hook_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/TogglePatience" to="InGameUI/ActionManager" method="_on_toggle_patience_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/ClickAction8" to="InGameUI/ActionManager" method="_on_click_action_8_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/Mooch" to="InGameUI/ActionManager" method="_on_mooch_take_action"]
+[connection signal="take_action" from="InGameUI/ActionManager/ClickAction3" to="InGameUI/ActionManager" method="_on_click_action_3_take_action"]
